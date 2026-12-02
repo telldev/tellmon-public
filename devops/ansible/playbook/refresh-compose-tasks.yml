@@ -17,7 +17,8 @@
   no_log: true
 
 # The TELLMon release is the image tag of the TELLMon images: latest or
-# 5.0.0.0 (prod), test or test-5.0.0.0 (test). tellmon-config passes the
+# 5.0.1 / 5.0.1.2 (prod), test or test-5.0.1 / test-5.0.1.2 (test); the
+# fourth number, the build, is optional. tellmon-config passes the
 # chosen one; without it an installation keeps its release, and a new one or
 # one with other images (e.g. built by hand) gets latest.
 - name: Find the installed TELLMon image tag
@@ -30,13 +31,13 @@
       {{ tellmon_image_tag | default(installed_image_tag
          if installed_image_tag is regex(tellmon_image_tag_pattern) else 'latest') }}
   vars:
-    tellmon_image_tag_pattern: '^(latest|test|(test-)?[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+)$'
+    tellmon_image_tag_pattern: '^(latest|test|(test-)?[0-9]+[.][0-9]+[.][0-9]+([.][0-9]+)?)$'
 
 - name: Check the TELLMon image tag
   ansible.builtin.assert:
     that:
-      - tellmon_image_tag is regex('^(latest|test|(test-)?[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+)$')
-    fail_msg: "Unknown TELLMon image tag '{{ tellmon_image_tag }}': use latest, test, 5.0.0.0 or test-5.0.0.0"
+      - tellmon_image_tag is regex('^(latest|test|(test-)?[0-9]+[.][0-9]+[.][0-9]+([.][0-9]+)?)$')
+    fail_msg: "Unknown TELLMon image tag '{{ tellmon_image_tag }}': use latest, test, 5.0.1(.2) or test-5.0.1(.2)"
     quiet: true
 
 - name: Preserve the installed PostgreSQL password
