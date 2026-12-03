@@ -6,7 +6,7 @@
 # the containers.
 services:
   caddy:
-    image: tellsoftware/tellmon-caddy:latest
+    image: tellsoftware/tellmon-caddy:{{ tellmon_image_tag | default('latest') }}
     restart: unless-stopped
     volumes:
       - ./config/caddy:/etc/caddy
@@ -79,7 +79,7 @@ services:
   receiver:
     container_name: tellmon_receiver
     restart: unless-stopped
-    image: tellsoftware/tellmon-receiver:latest
+    image: tellsoftware/tellmon-receiver:{{ tellmon_image_tag | default('latest') }}
     logging:
       options:
         max-size: "50m"
@@ -134,7 +134,7 @@ services:
   backend:
     container_name: tellmon_backend
     restart: unless-stopped
-    image: tellsoftware/tellmon-backend:latest
+    image: tellsoftware/tellmon-backend:{{ tellmon_image_tag | default('latest') }}
     logging:
       options:
         max-size: "50m"
@@ -182,7 +182,7 @@ services:
   manager:
     container_name: tellmon_manager
     restart: unless-stopped
-    image: tellsoftware/tellmon-manager:latest
+    image: tellsoftware/tellmon-manager:{{ tellmon_image_tag | default('latest') }}
     # Share host interfaces so Java can inspect the real network.
     network_mode: host
     logging:
